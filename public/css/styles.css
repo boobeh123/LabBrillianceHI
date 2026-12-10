@@ -330,6 +330,12 @@ Nav
   transition-delay: 0.56s;
 }
 
+.nav-overlay.open .nav-overlay-link:nth-child(10) {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0.62s;
+}
+
 .nav-overlay-link:hover {
   color: #e8eef4;
 }
@@ -3360,6 +3366,342 @@ Custom Design redirect
 }
 
 /**************************************************************
+Reviews section
+***************************************************************/
+
+.reviews {
+  background: #eef2f7;
+  padding: 7rem 2rem;
+  overflow: hidden;
+}
+
+/* Keeps the fixed nav from covering the heading when jumping to #reviews */
+#reviews {
+  scroll-margin-top: 4.5rem;
+}
+
+/* ── Header ── */
+.reviews-header {
+  text-align: center;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.85s ease, transform 0.85s ease;
+}
+.reviews-header.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reviews-header-script {
+  display: block;
+  font-family: var(--font-script);
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  color: var(--color-brand);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.reviews-header-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 400;
+  color: #2e4460;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+}
+.reviews-header-sub {
+  margin-top: 0.9rem;
+  font-family: var(--font-caps);
+  font-size: 0.82rem;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: var(--color-text-muted);
+}
+
+/* ── Google rating summary ── */
+.reviews-summary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.8rem;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.8s ease 0.1s, transform 0.8s ease 0.1s;
+}
+.reviews-summary.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reviews-summary-score {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: #2e4460;
+  line-height: 1;
+}
+.reviews-summary-count {
+  font-family: var(--font-caps);
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ── Stars ── */
+.reviews-stars,
+.review-stars {
+  display: inline-flex;
+  gap: 2px;
+  color: var(--color-brand);
+}
+.reviews-stars svg {
+  width: 18px;
+  height: 18px;
+}
+.review-stars svg {
+  width: 15px;
+  height: 15px;
+}
+.reviews-stars svg,
+.review-stars svg {
+  fill: currentColor;
+}
+
+/* ── Diamond divider (matches the About section) ── */
+.reviews-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  margin: 2.5rem 0 4rem;
+  color: var(--color-brand);
+  opacity: 0;
+  transition: opacity 0.8s ease 0.2s;
+}
+.reviews-divider.in-view {
+  opacity: 0.45;
+}
+.reviews-divider-rule {
+  display: block;
+  width: clamp(60px, 12vw, 140px);
+  height: 1px;
+  background: currentColor;
+}
+.reviews-divider-diamond {
+  width: 22px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+/* ── Review cards: CSS columns give a masonry layout for reviews of different lengths ── */
+.reviews-grid {
+  list-style: none;
+  columns: 3;
+  column-gap: 1.75rem;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.review-card {
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  margin-bottom: 1.75rem;
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.review-card.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+.review-card:nth-child(3n+2) { transition-delay: 0.1s; }
+.review-card:nth-child(3n+3) { transition-delay: 0.2s; }
+
+.review-figure {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 2rem 2rem 1.8rem;
+  background: #fff;
+  border: 1px solid rgba(77, 107, 138, 0.14);
+  border-radius: 3px;
+  box-shadow: 0 10px 30px rgba(46, 68, 96, 0.06);
+}
+
+.review-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.6rem;
+}
+
+.review-source {
+  font-family: var(--font-caps);
+  font-size: 0.58rem;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Facebook recommendations have no star rating, so they show "Recommends" instead */
+.review-recommends {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-caps);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+.review-recommends svg {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.review-quote-mark {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 3.4rem;
+  line-height: 0.7;
+  color: var(--color-brand);
+  opacity: 0.25;
+  user-select: none;
+  margin: 0.4rem 0 0.6rem;
+}
+
+.review-text {
+  margin: 0;
+  padding: 0;
+  border: none;
+  font-family: var(--font-serif);
+  font-size: clamp(0.98rem, 1.3vw, 1.06rem);
+  font-weight: 300;
+  color: #3d5570;
+  line-height: 1.8;
+  letter-spacing: 0.01em;
+}
+.review-text p + p {
+  margin-top: 0.9rem;
+}
+
+/* ── "Read more" for long reviews (native <details>, works without JavaScript) ── */
+.review-more-toggle {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-family: var(--font-caps);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+  cursor: pointer;
+  list-style: none;
+  border-bottom: 1px solid rgba(77, 107, 138, 0.4);
+  padding-bottom: 1px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.review-more-toggle::-webkit-details-marker {
+  display: none;
+}
+.review-more-toggle:hover {
+  color: #2e4460;
+  border-color: #2e4460;
+}
+.review-more-toggle:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+}
+.review-more-close,
+.review-more[open] .review-more-open {
+  display: none;
+}
+.review-more[open] .review-more-close {
+  display: inline;
+}
+/* When expanded, move "Show less" below the rest of the review */
+.review-more[open] {
+  display: flex;
+  flex-direction: column;
+}
+.review-more[open] .review-more-toggle {
+  order: 1;
+  align-self: flex-start;
+}
+.review-more p:first-of-type {
+  margin-top: 0.9rem;
+}
+
+.review-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  margin-top: 1.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(180, 200, 220, 0.45);
+}
+.review-author {
+  font-family: var(--font-caps);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #2e4460;
+}
+.review-date {
+  font-family: var(--font-caps);
+  font-size: 0.66rem;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+}
+
+/* ── Footer link to Google ── */
+.reviews-footer {
+  text-align: center;
+  margin-top: 2.5rem;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
+}
+.reviews-footer.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+.btn-reviews {
+  display: inline-block;
+  font-family: var(--font-caps);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.75rem 2.2rem;
+  border-radius: 2px;
+  border: 1px solid rgba(77, 107, 138, 0.6);
+  color: var(--color-brand-dark);
+  background: transparent;
+  transition: background 0.25s ease, border-color 0.25s ease,
+              color 0.25s ease, transform 0.2s ease;
+}
+.btn-reviews:hover,
+.btn-reviews:focus-visible {
+  background: rgba(77, 107, 138, 0.1);
+  border-color: rgba(77, 107, 138, 0.9);
+  color: #2e4460;
+  transform: translateY(-2px);
+}
+
+/**************************************************************
 Animations
 ***************************************************************/
 
@@ -3382,9 +3724,10 @@ Animations
 /**************************************************************
 Media queries
 ***************************************************************/
-/* Below this width the nav links no longer fit on one row (measured: 960px on index, 1030px on the other pages).
+/* Below this width the nav links no longer fit on one row (measured: 960px on index, 1030px on the other pages;
+   raised from 1080px to 1160px when the Reviews link was added, which made "How it works" and the button wrap below ~1130px).
    Keep in sync with the matchMedia query in main.js */
-@media (max-width: 1080px) {
+@media (max-width: 1160px) {
   .nav-links {
     display: none;
   }
@@ -3682,6 +4025,11 @@ Media queries
       text-align: center;
     }
 
+    /* Let the Google reviews link size to its label instead of wrapping inside 200px */
+    .btn-reviews {
+      width: auto;
+    }
+
     .collection {
       padding: 4rem 1.25rem;
     }
@@ -3730,6 +4078,35 @@ Media queries
       padding: 5rem 1.25rem 4rem;
     }
   }
+
+@media (max-width: 1080px) {
+  .reviews-grid {
+    columns: 2;
+  }
+  .review-card:nth-child(3n+2),
+  .review-card:nth-child(3n+3) { transition-delay: 0s; }
+  .review-card:nth-child(2n) { transition-delay: 0.1s; }
+}
+
+@media (max-width: 680px) {
+  .reviews-grid {
+    columns: 1;
+    max-width: 520px;
+  }
+  .review-card:nth-child(2n) { transition-delay: 0s; }
+}
+
+@media (max-width: 520px) {
+  .reviews {
+    padding: 5rem 1.25rem;
+  }
+  .review-figure {
+    padding: 1.6rem 1.4rem 1.5rem;
+  }
+  .reviews-divider {
+    margin: 2rem 0 3rem;
+  }
+}
 
 /* Short screens (phones turned sideways): smaller menu links so the open menu fits */
 @media (max-height: 560px) {

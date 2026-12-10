@@ -23,7 +23,7 @@ Pseudocode:
 * Begin watching elements by calling observer.observe(elements)
 ******************************************/
 
-const revealTargets = document.querySelectorAll('.collection-header, .collection-card, .about-pull, .about-divider, .about-col, .about-col-rule, .about-signoff, .policies-header, .policies-accordion, .policies-footer, .contact-intro, .contact-form-wrap, .experience-header, .experience-step, .founder-portrait-col, .founder-copy-col');
+const revealTargets = document.querySelectorAll('.collection-header, .collection-card, .about-pull, .about-divider, .about-col, .about-col-rule, .about-signoff, .policies-header, .policies-accordion, .policies-footer, .contact-intro, .contact-form-wrap, .experience-header, .experience-step, .founder-portrait-col, .founder-copy-col, .reviews-header, .reviews-summary, .reviews-divider, .review-card, .reviews-footer');
   
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
@@ -195,9 +195,9 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// Close if the window widens past the menu-button breakpoint (max-width: 1080px in styles.css),
+// Close if the window widens past the menu-button breakpoint (max-width: 1160px in styles.css),
 // e.g. a tablet rotated while the menu is open, where the button that closes it disappears
-const wideScreen = window.matchMedia('(min-width: 1081px)');
+const wideScreen = window.matchMedia('(min-width: 1161px)');
 wideScreen.addEventListener('change', (e) => {
   if (e.matches && overlay.classList.contains('open')) closeMenu();
 });
